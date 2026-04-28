@@ -1,0 +1,103 @@
+# Dictionary instead of list
+books = {}
+
+# ^ add books
+def add_books():
+    name = input("Enter book name: ")
+    
+    if name in books:
+        print("Book already exists!")
+    else:
+        books[name] = {
+            "available": True,
+            "student": "",
+            "days": 0
+        }
+        print("Book added successfully!")
+
+# ^ show books
+def show_books():
+    if len(books) == 0:
+        print("No Books available")
+    else:
+        print("\nBooks List:")
+        for b, info in books.items():
+            status = "Available" if info["available"] else "Issued"
+            print(f"{b} --> {status}")
+
+# ^ Issue Books 
+def issue_books():
+    name = input("Enter the book name: ")
+    
+    if name in books and books[name]["available"]:
+        student = input("Enter student name: ")
+        days = int(input("For how many days: "))
+        
+        books[name]["available"] = False
+        books[name]["student"] = student
+        books[name]["days"] = days
+        
+        print("Book Issued Successfully!")
+    else:
+        print("Book not available!")
+
+# ^ Fine calculation
+def calculate_fine(extra_days):
+    if extra_days <= 7:
+        return extra_days * 10
+    elif extra_days <= 14:
+        return extra_days * 20
+    else:
+        return extra_days * 60
+
+# ^ Return books
+def return_books():
+    name = input("Enter the book name: ")
+    
+    if name in books and not books[name]["available"]:
+        actual_days = int(input("Enter actual return days: "))
+        allowed_days = books[name]["days"]
+        
+        if actual_days > allowed_days:
+            extra_days = actual_days - allowed_days
+            fine = calculate_fine(extra_days)
+            print("Late return! Fine =", fine)
+        else:
+            print("Returned on time!")
+        
+        books[name]["available"] = True
+        books[name]["student"] = ""
+        books[name]["days"] = 0
+        
+        print("Book returned successfully!")
+    else:
+        print("Book not issued!")    
+
+# Menu
+def library():
+    while True:
+        print("\n===== LIBRARY MENU =====")
+        print("1. Add Books")
+        print("2. Show Books")
+        print("3. Issue Books")
+        print("4. Return Books")
+        print("5. Exit")
+        
+        choice = int(input("Enter your choice: "))
+        
+        if choice == 1:
+            add_books()
+        elif choice == 2:
+            show_books()
+        elif choice == 3:
+            issue_books()
+        elif choice == 4:
+            return_books()
+        elif choice == 5:
+            print("Thank You")
+            break
+        else:
+            print("Invalid choice!")
+
+# run
+library()
